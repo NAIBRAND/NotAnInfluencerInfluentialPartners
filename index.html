@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; background:#0B0B0B; color:#0B0B0B; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; text-decoration:none; }
+  a:hover { color:inherit; }
+  ::selection { background:#0B0B0B; color:#F4F1EA; }
+  @keyframes nai-marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+  @keyframes nai-bob { 0%,100% { transform:translateY(0); opacity:.55; } 50% { transform:translateY(7px); opacity:1; } }
+  .nai-carousel:hover .nai-collage-track { animation-play-state:paused; }
+  .nai-sec { scroll-margin-top:56px; }
+  @media (max-width:820px){ .nai-navlinks { display:none !important; } }
+  .nai-stats { grid-template-columns:repeat(4,1fr); }
+  @media (max-width:900px){ .nai-stats { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .nai-stats { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:760px){
+    .nai-split2 { grid-template-columns:1fr !important; }
+    .nai-irl-media { grid-template-columns:1fr 1fr !important; }
+  }
+  @media (max-width:600px){
+    .nai-nav-cta { padding:8px 12px !important; font-size:10px !important; }
+    .nai-founder2 { grid-template-columns:1fr !important; }
+    .nai-founder2 > div:first-child { border-right:none !important; border-bottom:1px solid #0B0B0B !important; }
+  }
+</style>
+</helmet>
+
+<div style="background:#0B0B0B;">
+
+<!-- ===================== NAV ===================== -->
+<nav style="position:fixed;top:0;left:0;right:0;height:56px;z-index:200;background:#0B0B0B;color:#F4F1EA;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,44px);border-bottom:1px solid rgba(244,241,234,.16);font-family:'Space Mono',monospace;">
+  <a href="#top" style="display:flex;align-items:center;"><img src="assets/logo-wordmark.png" alt="NOT AN INFLUENCER" style="height:20px;width:auto;filter:invert(1);display:block;"></a>
+  <div class="nai-navlinks" style="display:flex;gap:22px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,241,234,.72);">
+    <a href="#brand" style="transition:color .2s;" onmouseover="this.style.color='#F4F1EA'" onmouseout="this.style.color='rgba(244,241,234,.72)'">01 Brand</a>
+    <a href="#reach" style="transition:color .2s;" onmouseover="this.style.color='#F4F1EA'" onmouseout="this.style.color='rgba(244,241,234,.72)'">02 Reach</a>
+    <a href="#product" style="transition:color .2s;" onmouseover="this.style.color='#F4F1EA'" onmouseout="this.style.color='rgba(244,241,234,.72)'">03 Product</a>
+    <a href="#culture" style="transition:color .2s;" onmouseover="this.style.color='#F4F1EA'" onmouseout="this.style.color='rgba(244,241,234,.72)'">04 Culture</a>
+    <a href="#audience" style="transition:color .2s;" onmouseover="this.style.color='#F4F1EA'" onmouseout="this.style.color='rgba(244,241,234,.72)'">05 Audience</a>
+    <a href="#beyond" style="transition:color .2s;" onmouseover="this.style.color='#F4F1EA'" onmouseout="this.style.color='rgba(244,241,234,.72)'">06 Beyond</a>
+    <a href="#irl" style="transition:color .2s;" onmouseover="this.style.color='#F4F1EA'" onmouseout="this.style.color='rgba(244,241,234,.72)'">07 IRL</a>
+    <a href="#partners" style="transition:color .2s;" onmouseover="this.style.color='#F4F1EA'" onmouseout="this.style.color='rgba(244,241,234,.72)'">08 Partners</a>
+  </div>
+  <a href="#partner" class="nai-nav-cta" style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;border:1px solid rgba(244,241,234,.5);padding:9px 16px;border-radius:100px;transition:all .2s;white-space:nowrap;" onmouseover="this.style.background='#F4F1EA';this.style.color='#0B0B0B'" onmouseout="this.style.background='transparent';this.style.color='#F4F1EA'">Become a Partner →</a>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header id="top" style="min-height:100vh;background:linear-gradient(rgba(11,11,11,.72),rgba(11,11,11,.82)),url('assets/community-collage.jpg');background-size:cover,cover;background-position:center,center;color:#F4F1EA;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px clamp(20px,5vw,60px) 60px;position:relative;">
+  <div style="font-family:'Space Mono',monospace;font-size:clamp(10px,1.4vw,13px);letter-spacing:.34em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-bottom:clamp(28px,5vh,52px);">&nbsp; EST. 2024</div>
+  <img src="assets/logo-wordmark.png" alt="NOT AN INFLUENCER" style="width:min(860px,88vw);height:auto;filter:invert(1);display:block;">
+  <img src="assets/just-influential.png" alt="just influential" style="width:min(400px,58vw);height:auto;filter:invert(1);display:block;margin-top:clamp(18px,3vh,34px);opacity:.95;">
+  <p style="max-width:640px;font-size:clamp(15px,2vw,20px);line-height:1.55;color:rgba(244,241,234,.78);margin-top:clamp(30px,5vh,50px);font-weight:400;">A global lifestyle brand built on impact — not follower count. 20K+ community, 2.7M+ reached, worn across music, culture, and more.</p>
+  <a href="#brand" style="position:absolute;bottom:30px;left:50%;transform:translateX(-50%);font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,241,234,.55);display:flex;flex-direction:column;align-items:center;gap:8px;">Scroll<span style="display:inline-block;animation:nai-bob 1.8s ease-in-out infinite;font-size:16px;">↓</span></a>
+</header>
+
+<!-- ===================== TICKER ===================== -->
+<div style="background:#F4F1EA;color:#0B0B0B;overflow:hidden;border-top:1px solid #0B0B0B;border-bottom:1px solid #0B0B0B;padding:16px 0;">
+  <div style="display:flex;width:max-content;white-space:nowrap;animation:nai-marquee 42s linear infinite;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(15px,2vw,22px);letter-spacing:-.01em;text-transform:uppercase;">
+    <span style="display:flex;align-items:center;">
+      <span style="padding:0 26px;">20K+ COMMUNITY</span><span>◆</span>
+      <span style="padding:0 26px;">2.7M+ Reached</span><span>◆</span>
+      <span style="padding:0 26px;">1.34M Views · 90 Days</span><span>◆</span>
+      <span style="padding:0 26px;">75% Male · 18–34</span><span>◆</span>
+      <span style="padding:0 26px;">Culturally Co-Signed</span><span>◆</span>
+      <span style="padding:0 26px;">99.7K+ Interactions</span><span>◆</span>
+      <span style="padding:0 26px;">2,018 NYFW Attendees</span><span>◆</span>
+      <span style="padding:0 26px;">Shipped Worldwide</span><span>◆</span>
+    </span>
+    <span style="display:flex;align-items:center;" aria-hidden="true">
+      <span style="padding:0 26px;">20,400+ Community</span><span>◆</span>
+      <span style="padding:0 26px;">2.7M+ Reached</span><span>◆</span>
+      <span style="padding:0 26px;">1.34M Views · 90 Days</span><span>◆</span>
+      <span style="padding:0 26px;">75% Male · 18–34</span><span>◆</span>
+      <span style="padding:0 26px;">Culturally Co-Signed</span><span>◆</span>
+      <span style="padding:0 26px;">99.7K+ Interactions</span><span>◆</span>
+      <span style="padding:0 26px;">2,018 NYFW Attendees</span><span>◆</span>
+      <span style="padding:0 26px;">Shipped Worldwide</span><span>◆</span>
+    </span>
+  </div>
+</div>
+
+<!-- ===================== 01 BRAND ===================== -->
+<section id="brand" class="nai-sec" style="background:#F4F1EA;color:#0B0B0B;padding:clamp(64px,9vw,130px) clamp(20px,6vw,90px);">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8f8a80;display:flex;align-items:center;gap:14px;margin-bottom:34px;">
+      <span>01 / The Brand</span><span style="flex:1;height:1px;background:#0B0B0B;opacity:.18;"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(30px,5vw,72px);align-items:center;">
+      <div>
+        <h2 style="font-weight:800;font-size:clamp(32px,4.6vw,58px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:26px;">Influence isn't<br>followers. It's<br>impact.</h2>
+        <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#3a3833;max-width:52ch;margin-bottom:22px;">NOT AN INFLUENCER is a premium, culture-first streetwear brand launched by Matthew Hall in February 2024. Built organically and community-driven from day one, the label rejects influencer-culture and proves reach is earned in the real world — on real people, across real cultures.</p>
+        <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#3a3833;max-width:52ch;margin-bottom:34px;">From a Florida base, the brand now ships worldwide and shows up in music, sports, and across cultures — even including a Worldwide Collection that translates its message across languages and countries.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #0B0B0B;border-radius:100px;padding:9px 16px;">Premium Streetwear</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #0B0B0B;border-radius:100px;padding:9px 16px;">Culture-First</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #0B0B0B;border-radius:100px;padding:9px 16px;">Community-Driven</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #0B0B0B;border-radius:100px;padding:9px 16px;">Organic Growth</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid #0B0B0B;border-radius:100px;padding:9px 16px;">Global</span>
+        </div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;">
+          <x-import component-from-global-scope="image-slot" from="./assets/image-slot.js" id="brand-hero" placeholder="Drop a campaign / brand shot" shape="rect" fit="cover" hint-size="100%,100%"></x-import>
+        </div>
+        <div class="nai-founder2" style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #0B0B0B;border-top:none;">
+          <div style="padding:18px 20px;border-right:1px solid #0B0B0B;">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8f8a80;margin-bottom:6px;">Founder</div>
+            <div style="font-weight:700;font-size:16px;">Matthew Hall</div>
+          </div>
+          <div style="padding:18px 20px;">
+            <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8f8a80;margin-bottom:6px;">Base</div>
+            <div style="font-weight:700;font-size:16px;">Florida, USA&nbsp;&nbsp;</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:clamp(44px,6vw,80px);border-top:1px solid rgba(11,11,11,.16);padding-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;">
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8f8a80;margin-bottom:10px;">Mission</div>
+        <p style="font-size:16px;line-height:1.6;color:#3a3833;">Build a global lifestyle brand that proves influence is measured by impact, not follower count.</p>
+      </div>
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8f8a80;margin-bottom:10px;">Slogan</div>
+        <p style="font-weight:800;font-size:22px;line-height:1.2;letter-spacing:-.01em;">"Not An Influencer, Just Influential."</p>
+      </div>
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8f8a80;margin-bottom:10px;">Family Business</div>
+        <p style="font-size:16px;line-height:1.6;color:#3a3833;">A family-run label built by Matthew Hall alongside his brother Joshua Hall-Gomez — founded in loving memory of their great-grandmother.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 REACH ===================== -->
+<section id="reach" class="nai-sec" style="background:#0B0B0B;color:#F4F1EA;padding:clamp(64px,9vw,130px) clamp(20px,6vw,90px);">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#9a958c;display:flex;align-items:center;gap:14px;margin-bottom:34px;">
+      <span>02 / By The Numbers</span><span style="flex:1;height:1px;background:#F4F1EA;opacity:.24;"></span><span style="color:#F4F1EA;">Organic · Last 90 Days</span>
+    </div>
+    <h2 style="font-weight:800;font-size:clamp(32px,5vw,66px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;max-width:16ch;margin-bottom:18px;">Not an influncer.<br data-om-id="65f4cf27:111">It's Influence.</h2>
+    <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:rgba(244,241,234,.7);max-width:60ch;margin-bottom:clamp(44px,6vw,70px);">A 20K+ strong Instagram community that shows up, comments, and shares — the kind of engaged following brands actually want to reach. Every partnership plugs into that trust, backed by the full analytics breakdown so you can see exactly how the community responds.</p>
+
+    <div class="nai-stats" style="display:grid;border-top:1px solid rgba(244,241,234,.22);border-left:1px solid rgba(244,241,234,.22);">
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:30px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:800;font-size:clamp(38px,5vw,68px);line-height:.9;letter-spacing:-.03em;">2.7M+</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-top:14px;">Lifetime accounts reached</div>
+      </div>
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:30px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:800;font-size:clamp(38px,5vw,68px);line-height:.9;letter-spacing:-.03em;">1.34M</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-top:14px;">Views · last 90 days</div>
+      </div>
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:30px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:800;font-size:clamp(38px,5vw,68px);line-height:.9;letter-spacing:-.03em;">550K</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-top:14px;">Reach · last 90 days</div>
+      </div>
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:30px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:800;font-size:clamp(38px,5vw,68px);line-height:.9;letter-spacing:-.03em;">99.7K+</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-top:14px;">Lifetime content interactions</div>
+      </div>
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:30px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:800;font-size:clamp(38px,5vw,68px);line-height:.9;letter-spacing:-.03em;">20K+</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-top:14px;">Instagram community</div>
+      </div>
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:30px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:800;font-size:clamp(38px,5vw,68px);line-height:.9;letter-spacing:-.03em;">74.5%</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-top:14px;">Views from non-followers</div>
+      </div>
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:30px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:800;font-size:clamp(38px,5vw,68px);line-height:.9;letter-spacing:-.03em;">+107%</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-top:14px;">Reach growth · 90d vs prior</div>
+      </div>
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:30px 26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="font-weight:800;font-size:clamp(38px,5vw,68px);line-height:.9;letter-spacing:-.03em;">99.99%</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.6);margin-top:14px;">ORGANIC VIEWS&nbsp;</div>
+      </div>
+    </div>
+
+    <div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;">
+      <div style="border:1px solid rgba(244,241,234,.22);padding:22px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-bottom:14px;">90-Day Growth vs Prior</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(244,241,234,.14);"><span style="color:rgba(244,241,234,.75);">Views</span><span style="font-weight:800;font-size:22px;">+21.2%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(244,241,234,.14);"><span style="color:rgba(244,241,234,.75);">Reach</span><span style="font-weight:800;font-size:22px;">+107.4%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;"><span style="color:rgba(244,241,234,.75);">Interactions</span><span style="font-weight:800;font-size:22px;">+331.8%</span></div>
+      </div>
+      <div style="border:1px solid rgba(244,241,234,.22);padding:22px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-bottom:14px;">Interactions From</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(244,241,234,.14);"><span style="color:rgba(244,241,234,.75);">Non-followers</span><span style="font-weight:800;font-size:22px;">85.9%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;"><span style="color:rgba(244,241,234,.75);">Followers</span><span style="font-weight:800;font-size:22px;">14.1%</span></div>
+      </div>
+      <div style="border:1px solid rgba(244,241,234,.22);padding:22px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-bottom:14px;">Engagement · 90 Days</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(244,241,234,.14);"><span style="color:rgba(244,241,234,.75);">Likes</span><span style="font-weight:800;font-size:22px;">32.7K</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(244,241,234,.14);"><span style="color:rgba(244,241,234,.75);">Shares</span><span style="font-weight:800;font-size:22px;">11K</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;"><span style="color:rgba(244,241,234,.75);">Saves</span><span style="font-weight:800;font-size:22px;">8.3K</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 PRODUCT ===================== -->
+<section id="product" class="nai-sec" style="background:#F4F1EA;color:#0B0B0B;padding:clamp(64px,9vw,130px) clamp(20px,6vw,90px);">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8f8a80;display:flex;align-items:center;gap:14px;margin-bottom:34px;">
+      <span>03 / The Product</span><span style="flex:1;height:1px;background:#0B0B0B;opacity:.18;"></span><span style="color:#0B0B0B;">Best Sellers</span>
+    </div>
+    <h2 style="font-weight:800;font-size:clamp(32px,5vw,66px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;max-width:16ch;margin-bottom:16px;">PROVEN PRODUCT. REPEATED DEMAND.</h2>
+    <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:#3a3833;max-width:58ch;margin-bottom:clamp(40px,6vw,64px);">Worn by real people, in real cities, earning reactions that keep the people coming back for more.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(14px,2vw,24px);">
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/not-an-influencer-skull-cap" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/IMG-9380.jpg?v=1773432432&amp;width=800" alt="Black Skull Cap" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+          <div style="position:absolute;top:12px;left:12px;background:#0B0B0B;color:#F4F1EA;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;padding:5px 10px;pointer-events:none;">#1 SELLER</div>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Black Skull Cap</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Available in English · Español · العربية</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/the-perfect-tee-white" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/86cc8408c3e44b9c8ca29922bbbdd7fb.jpg?v=1783740845&amp;width=800" alt="OG White Tee" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">OG White Tee</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Signature Staple</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/not-an-influencer-og-black-tee" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/42c098129a7147f38361eaeb36af7402.jpg?v=1783740816&amp;width=800" alt="OG Black Tee" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">OG Black Tee</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Signature Staple</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/no-soy-un-influencer-white-tee-copy" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/aaf079f055f24a498bf4909eb40055d1.jpg?v=1784001530&amp;width=800" alt="Spanish White Tee" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Spanish White Tee</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Signature Staple</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/no-soy-un-influencer-black-tee" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/ba471610ee7b40a39892a8387682933d.jpg?v=1783767395&amp;width=800" alt="Spanish Black Tee" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Spanish Black Tee</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Signature Staple&nbsp;</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/distressed-dad-hat-camo" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/FullSizeRender_0cd2f91e-39b0-4ec9-85e9-f95579a2e50a.jpg?v=1758296721&amp;width=800" alt="Distressed Green Camo Dad Hat" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Distressed Green Camo Dad Hat</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Headwear</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/ribbed-tank-top" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/IMG-2232.jpg?v=1758304185&amp;width=800" alt="White Ribbed Tank Top" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">White Ribbed Tank Top</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Essentials</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/ribbed-tank-top-black" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/IMG-2231.jpg?v=1758304129&amp;width=800" alt="Black Ribbed Tank Top" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Black Ribbed Tank Top</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Essentials</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/untitled-sep18_17-49" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/0B960DA3-939A-4F3C-806B-69680B4763DC.jpg?v=1758235647&amp;width=800" alt="Baggy Camo Sweat Shorts" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Baggy Camo Sweat Shorts</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Bottoms</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/baggy-sweat-shorts-heather-grey" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/FullSizeRender_dec312b5-81f8-4c2a-93ce-0f5a182568b4.jpg?v=1758295372&amp;width=800" alt="Baggy Heather Grey Sweat Shorts" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Baggy Heather Grey Sweat Shorts</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Bottoms</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/distressed-dad-hat-black" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/FullSizeRender_7b87264a-ba02-49e5-99e6-701521a4b8d7.jpg?v=1758296571&amp;width=800" alt="Distressed Black Dad Hat" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Distressed Black Dad Hat</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Headwear</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/definition-long-sleeve-tee-white" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/Photoroom_20260113_222410.jpg?v=1768767651&amp;width=800" alt="Definition White Long Sleeve" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Definition White Long Sleeve</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Long Sleeve</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/definition-long-sleeve-tee" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><img src="https://notaninfluencerbrand.com/cdn/shop/files/IMG-4141.jpg?v=1765823161&amp;width=800" alt="Definition Black Long Sleeve" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'"></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Definition Black Long Sleeve</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Long Sleeve</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/black-worldwide-zip-up-hoodie" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><x-import component-from-global-scope="image-slot" from="./assets/image-slot.js" id="prod-black-ww-hoodie" placeholder="Drop Black Worldwide Zip Up Hoodie photo" shape="rect" fit="cover" hint-size="100%,100%"></x-import></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Black Worldwide Zip Up Hoodie</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Worldwide Collection</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:1/1;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <a href="https://notaninfluencerbrand.com/products/heather-grey-worldwide-zip-up-hoodie" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;cursor:pointer;"><x-import component-from-global-scope="image-slot" from="./assets/image-slot.js" id="prod-grey-ww-hoodie" placeholder="Drop Heather Grey Worldwide Zip Up Hoodie photo" shape="rect" fit="cover" hint-size="100%,100%"></x-import></a>
+        </div>
+        <div style="padding-top:15px;"><div style="font-weight:800;font-size:17px;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;">Heather Grey Worldwide Zip Up Hoodie</div><div style="font-size:13px;color:#6e6a63;margin-top:5px;">Worldwide Collection</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== 03 CULTURE ===================== -->
+<section id="culture" class="nai-sec" style="background:#F4F1EA;color:#0B0B0B;padding:clamp(64px,9vw,130px) clamp(20px,6vw,90px);">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8f8a80;display:flex;align-items:center;gap:14px;margin-bottom:34px;">
+      <span>04 / Worn By The Culture</span><span style="flex:1;height:1px;background:#0B0B0B;opacity:.18;"></span>
+    </div>
+    <h2 style="font-weight:800;font-size:clamp(32px,5vw,66px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;max-width:18ch;margin-bottom:16px;">Validated where culture actually happens.</h2>
+    <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:#3a3833;max-width:58ch;margin-bottom:clamp(40px,6vw,64px);">Organic cultural placements, no paid endorsement claimed.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(14px,2vw,24px);">
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-yachty" placeholder="Lil Yachty reel" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="padding-top:16px;"><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;">Lil Yachty</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-cash" placeholder="Cash Cobain reel" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="padding-top:16px;"><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;">Cash Cobain</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-ddg" placeholder="DDG reel" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="padding-top:16px;"><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;">DDG</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-cee" placeholder="Central Cee reel" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="padding-top:16px;"><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;">Central Cee</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-duke" placeholder="Duke Dennis reel" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="padding-top:16px;"><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;">Duke Dennis</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-quavo" placeholder="Quavo reel" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="padding-top:16px;"><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;">Quavo</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-french" placeholder="French Montana reel" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="padding-top:16px;"><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;">French Montana</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-wisdom" placeholder="Wisdom Kaye reel" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="padding-top:16px;"><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;">Wisdom Kaye</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-moses" placeholder="Moses the Jeweler reel" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="padding-top:16px;"><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;">Moses the Jeweler</div></div>
+      </div>
+      <div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-ocky" placeholder="The Ocky Way reel" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="padding-top:16px;"><div style="font-weight:800;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;">The Ocky Way</div></div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- ===================== 04 AUDIENCE ===================== -->
+<section id="audience" class="nai-sec" style="background:#0B0B0B;color:#F4F1EA;padding:clamp(64px,9vw,130px) clamp(20px,6vw,90px);">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#9a958c;display:flex;align-items:center;gap:14px;margin-bottom:34px;">
+      <span>05 / The Audience</span><span style="flex:1;height:1px;background:#F4F1EA;opacity:.24;"></span><span style="color:#F4F1EA;">Instagram Insights</span>
+    </div>
+    <h2 style="font-weight:800;font-size:clamp(32px,5vw,66px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;max-width:16ch;margin-bottom:clamp(40px,6vw,64px);">THE EXACT&nbsp; BUYER, AT SCALE.</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,56px);">
+      <!-- gender + core -->
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a958c;margin-bottom:18px;">Gender</div>
+        <div style="display:flex;height:74px;border:1px solid rgba(244,241,234,.3);overflow:hidden;">
+          <div style="width:75.3%;background:#F4F1EA;color:#0B0B0B;display:flex;flex-direction:column;justify-content:center;padding:0 20px;"><span style="font-weight:800;font-size:26px;line-height:1;">75.3%</span><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-top:4px;">Male</span></div>
+          <div style="width:24.7%;display:flex;flex-direction:column;justify-content:center;padding:0 16px;"><span style="font-weight:800;font-size:20px;line-height:1;">24.7%</span><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-top:4px;color:rgba(244,241,234,.7);">Female</span></div>
+        </div>
+        <div style="margin-top:34px;border:1px solid rgba(244,241,234,.3);padding:26px 24px;">
+          <div style="font-weight:800;font-size:clamp(46px,7vw,84px);line-height:.86;letter-spacing:-.03em;">79.7%</div>
+          <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,241,234,.7);margin-top:14px;line-height:1.5;">Are ages 18–34 — the Gen&nbsp;Z + young-millennial core that sets streetwear trends.</div>
+        </div>
+      </div>
+      <!-- age bars -->
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a958c;margin-bottom:18px;">Age Distribution</div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>25–34</span><span style="font-weight:700;">49.3%</span></div><div style="height:10px;background:rgba(244,241,234,.14);"><div style="height:100%;width:100%;background:#F4F1EA;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>18–24</span><span style="font-weight:700;">30.4%</span></div><div style="height:10px;background:rgba(244,241,234,.14);"><div style="height:100%;width:61.7%;background:#F4F1EA;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>35–44</span><span style="font-weight:700;">13.7%</span></div><div style="height:10px;background:rgba(244,241,234,.14);"><div style="height:100%;width:27.8%;background:#F4F1EA;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>45–54</span><span style="font-weight:700;">3.6%</span></div><div style="height:10px;background:rgba(244,241,234,.14);"><div style="height:100%;width:7.3%;background:#F4F1EA;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>13–17</span><span style="font-weight:700;">1.4%</span></div><div style="height:10px;background:rgba(244,241,234,.14);"><div style="height:100%;width:2.8%;background:#F4F1EA;"></div></div></div>
+          <div><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;"><span>55+</span><span style="font-weight:700;">1.6%</span></div><div style="height:10px;background:rgba(244,241,234,.14);"><div style="height:100%;width:3.2%;background:#F4F1EA;"></div></div></div>
+        </div>
+      </div>
+      <!-- geo -->
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a958c;margin-bottom:18px;">Top Audience Cities</div>
+        <div style="display:flex;flex-direction:column;">
+          <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(244,241,234,.16);"><span style="font-weight:700;">Los Angeles</span><span style="font-family:'Space Mono',monospace;font-size:12px;color:#9a958c;">01</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(244,241,234,.16);"><span style="font-weight:700;">New York</span><span style="font-family:'Space Mono',monospace;font-size:12px;color:#9a958c;">02</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(244,241,234,.16);"><span style="font-weight:700;">Miami</span><span style="font-family:'Space Mono',monospace;font-size:12px;color:#9a958c;">03</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(244,241,234,.16);"><span style="font-weight:700;">Chicago</span><span style="font-family:'Space Mono',monospace;font-size:12px;color:#9a958c;">04</span></div>
+          <div style="display:flex;justify-content:space-between;padding:11px 0;"><span style="font-weight:700;">Houston</span><span style="font-family:'Space Mono',monospace;font-size:12px;color:#9a958c;">05</span></div>
+        </div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a958c;margin:28px 0 14px;">Top Countries</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(244,241,234,.4);border-radius:100px;padding:8px 14px;">USA</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(244,241,234,.4);border-radius:100px;padding:8px 14px;">UK</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(244,241,234,.4);border-radius:100px;padding:8px 14px;">Canada</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(244,241,234,.4);border-radius:100px;padding:8px 14px;">Australia</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(244,241,234,.4);border-radius:100px;padding:8px 14px;">Germany</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- shipping markets -->
+    <div style="margin-top:clamp(44px,6vw,72px);border-top:1px solid rgba(244,241,234,.22);padding-top:36px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:26px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a958c;">Where Customers Actually Buy · Top Shipping Markets</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;">Nationwide footprint</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;margin-bottom:26px;border:1px solid rgba(244,241,234,.3);">
+        <div style="flex:1 1 180px;padding:24px 26px;border-right:1px solid rgba(244,241,234,.16);">
+          <div style="font-weight:800;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;line-height:1;">30+</div>
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-top:8px;">Countries Shipped</div>
+        </div>
+        <div style="flex:1 1 180px;padding:24px 26px;border-right:1px solid rgba(244,241,234,.16);">
+          <div style="font-weight:800;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.02em;line-height:1;">5</div>
+          <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-top:8px;">Continents Reached</div>
+        </div>
+        <div style="flex:2 1 260px;padding:24px 26px;display:flex;align-items:center;">
+          <p style="font-size:14px;line-height:1.6;color:rgba(244,241,234,.7);max-width:40ch;">Shipped worldwide from a single Florida base — demand that travels well past the map above.</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0;border-top:1px solid rgba(244,241,234,.16);border-left:1px solid rgba(244,241,234,.16);">
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">01</span><span style="font-weight:700;">Tallahassee</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">02</span><span style="font-weight:700;">Tampa</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">03</span><span style="font-weight:700;">Brooklyn</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">04</span><span style="font-weight:700;">Atlanta</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">05</span><span style="font-weight:700;">Miami</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">06</span><span style="font-weight:700;">Bronx</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">07</span><span style="font-weight:700;">Los Angeles</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">08</span><span style="font-weight:700;">New York</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">09</span><span style="font-weight:700;">Chicago</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">10</span><span style="font-weight:700;">Houston</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">11</span><span style="font-weight:700;">Jacksonville</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">12</span><span style="font-weight:700;">Charlotte</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">13</span><span style="font-weight:700;">Las Vegas</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">14</span><span style="font-weight:700;">Dallas</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">15</span><span style="font-weight:700;">Philadelphia</span></div>
+        <div style="border-right:1px solid rgba(244,241,234,.16);border-bottom:1px solid rgba(244,241,234,.16);padding:16px 18px;"><span style="font-family:'Space Mono',monospace;font-size:11px;color:#9a958c;margin-right:10px;">16</span><span style="font-weight:700;">Washington DC</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 BEYOND THE AUDIENCE ===================== -->
+<section id="beyond" class="nai-sec" style="background:#F4F1EA;color:#0B0B0B;padding:clamp(64px,9vw,130px) clamp(20px,6vw,90px);">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8f8a80;display:flex;align-items:center;gap:14px;margin-bottom:clamp(34px,5vw,52px);">
+      <span>06 / Beyond The Audience</span><span style="flex:1;height:1px;background:#0B0B0B;opacity:.18;"></span><span style="color:#0B0B0B;">Organic Spillover</span>
+    </div>
+    <div class="nai-split2" style="display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center;">
+      <!-- video drop box left -->
+      <div style="position:relative;width:100%;max-width:360px;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;justify-self:center;">
+        <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="reel-beyond" placeholder="Drop video (loops)" hint-size="100%,100%"></x-import>
+      </div>
+      <!-- text + supporting media right -->
+      <div>
+        <h2 style="font-weight:800;font-size:clamp(30px,4.2vw,56px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:24px;">A brand that reached beyond its own audience.</h2>
+        <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#3a3833;max-width:54ch;margin-bottom:20px;">The brand doesn't stay contained within its own community. It travels — organically — into rooms, feeds and cultures it was never marketed to. People who've never followed the page end up wearing it, filming it and sharing it, pulling in entirely new audiences with zero paid push.</p>
+        <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:#3a3833;max-width:54ch;margin-bottom:30px;">That spillover is the whole point: influence measured by how far the message carries on its own, not by who's already listening.</p>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6e6a63;display:flex;align-items:center;gap:12px;">
+          <span>Worn in the wild</span><span style="flex:1;height:1px;background:rgba(11,11,11,.2);"></span><span>↓</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- looping collage carousel -->
+    <div style="margin-top:clamp(40px,6vw,72px);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:22px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8f8a80;">The Community, Worldwide</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:#8f8a80;">Real customers · 100% organic</div>
+      </div>
+      <div class="nai-carousel" style="position:relative;overflow:hidden;">
+        <div class="nai-collage-track" style="display:flex;gap:clamp(12px,1.6vw,20px);width:max-content;animation:nai-marquee 90s linear infinite;">
+          <div style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-1.png" alt="NOT AN INFLUENCER community" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-2.png" alt="NOT AN INFLUENCER community" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-3.png" alt="NOT AN INFLUENCER community" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-4.png" alt="NOT AN INFLUENCER community" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-5.png" alt="NOT AN INFLUENCER community" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-6.png" alt="NOT AN INFLUENCER community" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-7.png" alt="NOT AN INFLUENCER community" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-8.png" alt="NOT AN INFLUENCER community" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-9.jpg" alt="NOT AN INFLUENCER community" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div aria-hidden="true" style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-1.png" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div aria-hidden="true" style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-2.png" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div aria-hidden="true" style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-3.png" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div aria-hidden="true" style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-4.png" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div aria-hidden="true" style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-5.png" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div aria-hidden="true" style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-6.png" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div aria-hidden="true" style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-7.png" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div aria-hidden="true" style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-8.png" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+          <div aria-hidden="true" style="flex:0 0 auto;width:clamp(230px,26vw,340px);aspect-ratio:4/5;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;"><img src="assets/collage-9.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        </div>
+        <div style="position:absolute;top:0;left:0;bottom:0;width:clamp(40px,7vw,90px);background:linear-gradient(90deg,#F4F1EA,rgba(244,241,234,0));pointer-events:none;"></div>
+        <div style="position:absolute;top:0;right:0;bottom:0;width:clamp(40px,7vw,90px);background:linear-gradient(270deg,#F4F1EA,rgba(244,241,234,0));pointer-events:none;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 IRL / NYFW ===================== -->
+<section id="irl" class="nai-sec" style="background:#F4F1EA;color:#0B0B0B;padding:clamp(64px,9vw,130px) clamp(20px,6vw,90px);">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8f8a80;display:flex;align-items:center;gap:14px;margin-bottom:34px;">
+      <span>07 / In Real Life</span><span style="flex:1;height:1px;background:#0B0B0B;opacity:.18;"></span><span style="color:#0B0B0B;">NYFW Pop-Up · Sept 2025</span>
+    </div>
+    <div class="nai-split2" style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:clamp(30px,5vw,64px);align-items:center;">
+      <div>
+        <h2 style="font-weight:800;font-size:clamp(30px,4.4vw,54px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;margin-bottom:20px;">The community shows up in person.</h2>
+        <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.65;color:#3a3833;max-width:52ch;margin-bottom:30px;">In September 2025, NOT AN INFLUENCER threw its first official pop-up during New York Fashion Week. Online reach converted to real-world turnout — with a 93.6% RSVP-to-attendance rate. Proof of a community that travels off the feed and into the room.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #0B0B0B;">
+          <div style="padding:22px;border-right:1px solid #0B0B0B;border-bottom:1px solid #0B0B0B;"><div style="font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;">2,018</div><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8f8a80;margin-top:8px;">Attendees</div></div>
+          <div style="padding:22px;border-bottom:1px solid #0B0B0B;"><div style="font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;">2,155</div><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8f8a80;margin-top:8px;">First-party RSVPs</div></div>
+          <div style="padding:22px;border-right:1px solid #0B0B0B;"><div style="font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;">93.6%</div><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8f8a80;margin-top:8px;">Attendance rate</div></div>
+          <div style="padding:22px;"><div style="font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;">9,793</div><div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8f8a80;margin-top:8px;">Event page visits</div></div>
+        </div>
+        <p style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6e6a63;margin-top:18px;">55.3% of RSVPs came from NAI's own marketing — the brand generates its own demand.</p>
+      </div>
+      <div class="nai-irl-media" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:center;align-self:center;">
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="irl-video" placeholder="Drop pop-up video (loops)" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="image-slot" from="./assets/image-slot.js" id="irl-1" placeholder="NYFW pop-up photo" shape="rect" fit="cover" hint-size="100%,100%"></x-import>
+        </div>
+        <div style="position:relative;width:100%;aspect-ratio:9/16;background:#E4E0D6;overflow:hidden;border:1px solid #0B0B0B;">
+          <x-import component-from-global-scope="reel-slot" from="./assets/reel-slot.js" id="irl-video-2" placeholder="Drop video (loops)" hint-size="100%,100%"></x-import>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 OFFICIAL PARTNERS ===================== -->
+<section id="partners" class="nai-sec" style="background:#0B0B0B;color:#F4F1EA;padding:clamp(64px,9vw,130px) clamp(20px,6vw,90px);">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#9a958c;display:flex;align-items:center;gap:14px;margin-bottom:34px;">
+      <span>08 / Official Partners</span><span style="flex:1;height:1px;background:#F4F1EA;opacity:.24;"></span><span style="color:#F4F1EA;">Trusted By The Industry</span>
+    </div>
+    <h2 style="font-weight:800;font-size:clamp(32px,5vw,66px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;max-width:18ch;margin-bottom:18px;">The names we build alongside.</h2>
+    <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:rgba(244,241,234,.7);max-width:64ch;margin-bottom:clamp(44px,6vw,70px);">NOT AN INFLUENCER is an official partner of some of the most respected names in culture, commerce and events. These aren't logo placements — they're working relationships. We collaborate hand-in-hand with each of these companies on product, distribution, retail activations and reach, and every one of them stands behind the brand.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid rgba(244,241,234,.22);border-left:1px solid rgba(244,241,234,.22);">
+
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:34px 30px;display:flex;flex-direction:column;">
+        <div style="height:68px;background:#F4F1EA;display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;margin-bottom:26px;align-self:flex-start;">
+          <img src="assets/partner-complex.png" alt="Complex" style="height:100%;width:auto;max-width:170px;object-fit:contain;display:block;">
+        </div>
+        <div style="font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px;">Complex</div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-bottom:16px;">Media, Culture &amp; Retail</div>
+        <p style="font-size:14px;line-height:1.6;color:rgba(244,241,234,.72);">Editorial coverage and cultural co-signs with the platform that defines streetwear conversation. Beyond media, our product is stocked and sold through ComplexShop — placing the brand on the retail platform trusted by the culture's most engaged buyers.</p>
+      </div>
+
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:34px 30px;display:flex;flex-direction:column;">
+        <div style="height:68px;background:#F4F1EA;display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;margin-bottom:26px;align-self:flex-start;">
+          <img src="assets/partner-sneakercon.png" alt="Sneaker Con" style="height:100%;width:auto;max-width:170px;object-fit:contain;display:block;">
+        </div>
+        <div style="font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px;">Sneaker Con</div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-bottom:16px;">Global Events Partner</div>
+        <p style="font-size:14px;line-height:1.6;color:rgba(244,241,234,.72);">An official touring partner of "The Greatest Sneaker Show on Earth," traveling the world alongside Sneaker Con. Most recently they brought us out to Saudi Arabia to help introduce Western streetwear culture to the region — activating on the floor with booths, drops and face-to-face access to hundreds of thousands of attendees.</p>
+      </div>
+
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:34px 30px;display:flex;flex-direction:column;">
+        <div style="height:68px;background:#F4F1EA;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-bottom:26px;align-self:flex-start;">
+          <img src="assets/partner-posh.jpg" alt="Posh" style="height:100%;width:auto;object-fit:contain;display:block;">
+        </div>
+        <div style="font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px;">Posh</div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-bottom:16px;">Events &amp; Ticketing</div>
+        <p style="font-size:14px;line-height:1.6;color:rgba(244,241,234,.72);">The events platform that powers ticketing and RSVP management for live experiences. Posh ran the RSVP system for our first NYFW pop-up, giving us a seamless, verified door and full visibility into attendance.</p>
+      </div>
+
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:34px 30px;display:flex;flex-direction:column;">
+        <div style="height:68px;background:#0B0B0B;border:1px solid rgba(244,241,234,.22);display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;margin-bottom:26px;align-self:flex-start;">
+          <img src="assets/partner-unfazed.png" alt="Unfazed Exhibit" style="height:100%;width:auto;max-width:180px;object-fit:contain;display:block;">
+        </div>
+        <div style="font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px;">Unfazed Exhibit</div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-bottom:16px;">Live Events &amp; Culture</div>
+        <p style="font-size:14px;line-height:1.6;color:rgba(244,241,234,.72);">Atlanta's premier streetwear event and a proven stage for the brand. Unfazed regularly draws culture-defining hosts and headliners — from Lil Yachty and Quavo to Duke Dennis, DDG and Fanum — putting NOT AN INFLUENCER in front of one of the most engaged live audiences in the South.</p>
+      </div>
+
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:34px 30px;display:flex;flex-direction:column;">
+        <div style="height:68px;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-bottom:26px;align-self:flex-start;">
+          <img src="assets/partner-aswm.jpg" alt="Atlanta Streetwear Market" style="height:100%;width:auto;object-fit:contain;display:block;">
+        </div>
+        <div style="font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px;">Atlanta Streetwear Market</div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-bottom:16px;">Retail &amp; Market</div>
+        <p style="font-size:14px;line-height:1.6;color:rgba(244,241,234,.72);">A recurring streetwear market connecting independent brands directly with the city's collectors and buyers. ASWM gives NOT AN INFLUENCER a trusted retail floor to move product and build community face-to-face with the Atlanta scene.</p>
+      </div>
+
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:34px 30px;display:flex;flex-direction:column;">
+        <div style="height:68px;background:#F4F1EA;display:inline-flex;align-items:center;justify-content:center;padding:12px 16px;margin-bottom:26px;align-self:flex-start;">
+          <img src="assets/partner-shopify.png" alt="Shopify" style="height:100%;width:auto;max-width:180px;object-fit:contain;display:block;">
+        </div>
+        <div style="font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px;">Shopify</div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-bottom:16px;">Commerce Platform</div>
+        <p style="font-size:14px;line-height:1.6;color:rgba(244,241,234,.72);">Shopify powers our global storefront end-to-end — from worldwide checkout to fulfillment. A commerce backbone we work with daily to ship the brand to 30+ countries.</p>
+      </div>
+
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:34px 30px;display:flex;flex-direction:column;">
+        <div style="height:68px;background:#F4F1EA;display:inline-flex;align-items:center;justify-content:center;padding:14px 16px;margin-bottom:26px;align-self:flex-start;">
+          <img src="assets/partner-tapstitch.png" alt="Tapstitch" style="height:100%;width:auto;max-width:180px;object-fit:contain;display:block;">
+        </div>
+        <div style="font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px;">Tapstitch</div>
+        <div style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#9a958c;margin-bottom:16px;">Manufacturing</div>
+        <p style="font-size:14px;line-height:1.6;color:rgba(244,241,234,.72);">Our production partner for premium, made-to-standard garments. We work hand-in-hand with Tapstitch on quality, sampling and scaling manufacturing without compromising the product.</p>
+      </div>
+
+      <div style="border-right:1px solid rgba(244,241,234,.22);border-bottom:1px solid rgba(244,241,234,.22);padding:34px 30px;display:flex;flex-direction:column;justify-content:center;background:#F4F1EA;color:#0B0B0B;">
+        <div style="font-weight:800;font-size:clamp(22px,2.4vw,30px);line-height:1.05;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:12px;">Official.<br>Not sponsored.</div>
+        <p style="font-size:14px;line-height:1.6;color:#3a3833;">Every partnership here is an active, working relationship — built on real collaboration, not paid placement.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 PARTNER / CONTACT ===================== -->
+<section id="partner" class="nai-sec" style="background:#F4F1EA;color:#0B0B0B;padding:clamp(64px,9vw,130px) clamp(20px,6vw,90px);">
+  <div style="max-width:1300px;margin:0 auto;">
+    <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#8f8a80;display:flex;align-items:center;gap:14px;margin-bottom:34px;">
+      <span>09 / Partner With Us</span><span style="flex:1;height:1px;background:#0B0B0B;opacity:.18;"></span>
+    </div>
+    <h2 style="font-weight:800;font-size:clamp(32px,5.4vw,72px);line-height:.96;letter-spacing:-.02em;text-transform:uppercase;max-width:16ch;margin-bottom:16px;">Let's build something influential.</h2>
+    <p style="font-size:clamp(15px,1.6vw,18px);line-height:1.6;color:#3a3833;max-width:58ch;margin-bottom:clamp(44px,6vw,64px);">Three ways to work with NOT AN INFLUENCER — each backed by proven product, organic reach and a community that shows up.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-top:1px solid #0B0B0B;border-left:1px solid #0B0B0B;">
+      <div style="border-right:1px solid #0B0B0B;border-bottom:1px solid #0B0B0B;padding:32px 28px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8f8a80;margin-bottom:16px;">01</div>
+        <h3 style="font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:14px;">Wholesale Buyers</h3>
+        <p style="font-size:15px;line-height:1.6;color:#3a3833;">Proven sold product. Wholesale-ready catalog with repeat demand and a nationwide customer footprint.</p>
+      </div>
+      <div style="border-right:1px solid #0B0B0B;border-bottom:1px solid #0B0B0B;padding:32px 28px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8f8a80;margin-bottom:16px;">02</div>
+        <h3 style="font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:14px;">Brand Collaborations</h3>
+        <p style="font-size:15px;line-height:1.6;color:#3a3833;">Tap 2.7M+ reach that's 74.5% non-follower and near-100% organic. Culturally validated by artists, with content built to travel beyond the feed.</p>
+      </div>
+      <div style="border-right:1px solid #0B0B0B;border-bottom:1px solid #0B0B0B;padding:32px 28px;">
+        <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8f8a80;margin-bottom:16px;">03</div>
+        <h3 style="font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:14px;">Pop-Up SPONSORSHIPS/<br>Collaborators</h3>
+        <p style="font-size:15px;line-height:1.6;color:#3a3833;">A community that turns out — 2,018 NYFW attendees at 93.6% attendance, and the ability to generate its own demand through owned marketing.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(40px,6vw,64px);background:#0B0B0B;color:#F4F1EA;padding:clamp(34px,5vw,60px);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;align-items:center;">
+      <div>
+        <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9a958c;margin-bottom:14px;">Get in touch</div>
+        <div style="font-weight:800;font-size:clamp(26px,3.4vw,44px);line-height:1;letter-spacing:-.02em;text-transform:uppercase;">Start the<br>conversation.</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <a href="mailto:{{ partnerEmail }}" style="display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(244,241,234,.4);padding:18px 22px;transition:all .2s;" onmouseover="this.style.background='#F4F1EA';this.style.color='#0B0B0B'" onmouseout="this.style.background='transparent';this.style.color='#F4F1EA'">
+          <span><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:block;opacity:.6;margin-bottom:4px;">Email</span><span style="font-weight:700;font-size:16px;">{{ partnerEmail }}</span></span><span style="font-size:20px;">→</span>
+        </a>
+        <div style="display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(244,241,234,.4);padding:18px 22px;">
+          <span><span style="font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;display:block;opacity:.6;margin-bottom:4px;">Instagram</span><span style="font-weight:700;font-size:16px;">{{ igHandle }}</span></span><span style="font-size:20px;">↗</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer style="background:#0B0B0B;color:#F4F1EA;padding:clamp(50px,7vw,90px) clamp(20px,6vw,90px) 44px;border-top:1px solid rgba(244,241,234,.16);">
+  <div style="max-width:1300px;margin:0 auto;">
+    <img src="assets/logo-wordmark.png" alt="NOT AN INFLUENCER" style="width:min(560px,80vw);height:auto;filter:invert(1);display:block;margin-bottom:40px;">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end;border-top:1px solid rgba(244,241,234,.16);padding-top:28px;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a958c;line-height:1.8;">
+        <div>© 2026 NOT AN INFLUENCER · Founded 2024</div>
+        <div>Florida, USA · Shipped Worldwide</div>
+      </div>
+      <div style="font-weight:800;font-size:clamp(16px,2vw,22px);letter-spacing:-.01em;text-transform:uppercase;">Not An Influencer, Just Influential.</div>
+    </div>
+  </div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:920},&quot;partnerEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;joshua@notaninfluencerbrand.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;},&quot;igHandle&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;@notaninfluencerbrand&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      partnerEmail: this.props.partnerEmail ?? "joshua@notaninfluencerbrand.com",
+      igHandle: this.props.igHandle ?? "@notaninfluencerbrand",
+    };
+  }
+}
+</script>
+</body>
+</html>
